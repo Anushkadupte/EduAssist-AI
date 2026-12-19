@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduAssist AI Demo</title>
+  <style>
+    :root { --bg: #fafaf9; --text: #1c1917; --muted: #57534e; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #1c1b1a; --text: #f5f5f4; --muted: #a8a29e; }
+    }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    main { max-width: 640px; margin: 0 auto; padding: 72px 24px; }
+    h1 { font-size: 2rem; margin: 0 0 12px; }
+    p { color: var(--muted); line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>EduAssist AI</h1>
+    <p>A student helpdesk chatbot for exam preparation, assignments, coding skills, study resources and time management.</p>
+    <p>Select the chat button at the bottom right to start a conversation.</p>
+  </main>
+
+  <!-- Botpress webchat (Bubble) -->
+  <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
+  <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+  <script>
+    fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/ce1a780d-3139-4870-87a5-4a3cb57bb85c/config")
+      .then((res) => res.json())
+      .then(({ webchat }) =>
+        VdkEdgeWebchat.mount({
+          ...webchat,
+          mode: "bubble",
+          baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host",
+          botId: "ce1a780d-3139-4870-87a5-4a3cb57bb85c"
+        })
+      );
+  </script>
+</body>
+</html>
